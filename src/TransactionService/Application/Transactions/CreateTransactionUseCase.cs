@@ -4,6 +4,10 @@ using TransactionService.Application.Idempotency;
 using TransactionService.Application.Validation;
 using TransactionService.Infrastructure.Db;
 using TransactionService.Infrastructure.Db.Entities;
+using System.Text.Json;
+using TransactionService.Application.Events;
+using TransactionService.Infrastructure.Db.Entities;
+
 
 namespace TransactionService.Application.Transactions;
 
@@ -25,7 +29,7 @@ public sealed class CreateTransactionUseCase
             request.Type,
             request.Amount
         );
-        
+
         var requestHash = IdempotencyService.HashRequest(new
         {
             request.MerchantId,
@@ -64,6 +68,28 @@ public sealed class CreateTransactionUseCase
             entity.Description,
             entity.CreatedAt
         );
+
+        var evt = new TransactionCreatedEvent(
+            EventId: Guid.NewGuid(),
+            TransactionId: entity.Id,
+            MerchantId: entity.MerchantId,
+            Type: entity.Type,
+            Amount: entity.Amount,
+            OccurredOn: entity.OccurredOn,
+            CreatedAt: entity.CreatedAt
+        );
+
+        _db.OutboxMessages.Add(new OutboxMessageEntity
+        {
+            Id = evt.EventId,
+            Type = "TransactionCreated",
+            PayloadJson = JsonSerializer.Serialize(evt),
+            OccurredOn = DateTimeOffset.UtcNow,
+            ProcessedOn = null
+        });
+
+        await _db.SaveChangesAsync(ct);
+
 
         var responseJson = JsonSerializer.Serialize(response);
         await _idempotency.StoreCompletedAsync(request.MerchantId, idempotencyKey, requestHash, responseJson, ct);

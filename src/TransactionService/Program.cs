@@ -3,8 +3,14 @@ using TransactionService.Infrastructure.Db;
 using TransactionService.Api.Middleware;
 using TransactionService.Application.Idempotency;
 using TransactionService.Application.Transactions;
+using TransactionService.Infrastructure.Messaging;
+
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSingleton<RabbitMqConnectionFactory>();
+builder.Services.AddHostedService<OutboxPublisherBackgroundService>();
+
 
 builder.Services.AddScoped<IdempotencyService>();
 builder.Services.AddScoped<CreateTransactionUseCase>();

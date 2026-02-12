@@ -1,9 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using DailyBalanceService.Infrastructure.Db;
 using DailyBalanceService.Api.Middleware;
+using DailyBalanceService.Application.Handlers;
+using DailyBalanceService.Infrastructure.Messaging;
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<TransactionCreatedHandler>();
+builder.Services.AddSingleton<RabbitMqConnectionFactory>();
+builder.Services.AddHostedService<TransactionCreatedConsumerBackgroundService>();
 
 builder.Services.AddDbContext<BalanceDbContext>(opt =>
     opt.UseNpgsql(builder.Configuration.GetConnectionString("BalanceDb")));
