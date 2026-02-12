@@ -4,9 +4,7 @@ using TransactionService.Application.Idempotency;
 using TransactionService.Application.Validation;
 using TransactionService.Infrastructure.Db;
 using TransactionService.Infrastructure.Db.Entities;
-using System.Text.Json;
 using TransactionService.Application.Events;
-using TransactionService.Infrastructure.Db.Entities;
 
 
 namespace TransactionService.Application.Transactions;
