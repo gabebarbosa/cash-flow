@@ -1,11 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using TransactionService.Infrastructure.Db;
 using TransactionService.Api.Middleware;
-
-
-
+using TransactionService.Application.Idempotency;
+using TransactionService.Application.Transactions;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<IdempotencyService>();
+builder.Services.AddScoped<CreateTransactionUseCase>();
 
 builder.Services.AddDbContext<TransactionDbContext>(opt =>
     opt.UseNpgsql(builder.Configuration.GetConnectionString("TxDb")));
