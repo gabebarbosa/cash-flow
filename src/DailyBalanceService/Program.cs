@@ -7,6 +7,8 @@ using DailyBalanceService.Infrastructure.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddControllers();
+
 builder.Services.AddScoped<TransactionCreatedHandler>();
 builder.Services.AddSingleton<RabbitMqConnectionFactory>();
 builder.Services.AddHostedService<TransactionCreatedConsumerBackgroundService>();
@@ -20,6 +22,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+app.MapControllers();
 
 app.UseMiddleware<ProblemDetailsExceptionMiddleware>();
 
