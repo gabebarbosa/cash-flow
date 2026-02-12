@@ -1,0 +1,27 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Logs
+*.log
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Test results / coverage
+TestResults/
+coverage/
+coverage.*.xml
+
+## Docker
+**/docker-data/
