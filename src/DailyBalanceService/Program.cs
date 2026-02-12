@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using DailyBalanceService.Infrastructure.Db;
+using DailyBalanceService.Api.Middleware;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,15 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+app.UseMiddleware<ProblemDetailsExceptionMiddleware>();
+
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
+app.MapGet("/_debug/validation", () =>
+{
+    throw new ValidationException("Exemplo de validação");
+});
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

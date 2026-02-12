@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using TransactionService.Infrastructure.Db;
+using TransactionService.Api.Middleware;
+
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +17,10 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+app.UseMiddleware<ProblemDetailsExceptionMiddleware>();
+
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
