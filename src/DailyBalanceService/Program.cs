@@ -1,4 +1,10 @@
+using Microsoft.EntityFrameworkCore;
+using DailyBalanceService.Infrastructure.Db;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<BalanceDbContext>(opt =>
+    opt.UseNpgsql(builder.Configuration.GetConnectionString("BalanceDb")));
 
 // Add services to the container.
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

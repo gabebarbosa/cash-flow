@@ -12,7 +12,9 @@ services:
       POSTGRES_PASSWORD: tx
       POSTGRES_DB: txdb
     ports:
-      - "5433:5432"
+      - "15433:5432"
+    volumes:
+      - tx_data:/var/lib/postgresql/data
 
   postgres_balance:
     image: postgres:16
@@ -21,4 +23,10 @@ services:
       POSTGRES_PASSWORD: bal
       POSTGRES_DB: baldb
     ports:
-      - "5434:5432"
+      - "15434:5432"
+    volumes:
+      - bal_data:/var/lib/postgresql/data
+
+volumes:
+  tx_data:
+  bal_data:

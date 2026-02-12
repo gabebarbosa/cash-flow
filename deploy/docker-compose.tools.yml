@@ -1,0 +1,12 @@
+services:
+  dotnet_sdk:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /src
+    volumes:
+      - ..:/src
+    networks:
+      - deploy_default
+
+networks:
+  deploy_default:
+    external: true

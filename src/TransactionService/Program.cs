@@ -1,4 +1,12 @@
+using Microsoft.EntityFrameworkCore;
+using TransactionService.Infrastructure.Db;
+
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<TransactionDbContext>(opt =>
+    opt.UseNpgsql(builder.Configuration.GetConnectionString("TxDb")));
+
 
 // Add services to the container.
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -35,6 +43,7 @@ app.MapGet("/weatherforecast", () =>
 })
 .WithName("GetWeatherForecast")
 .WithOpenApi();
+
 
 app.Run();
 
