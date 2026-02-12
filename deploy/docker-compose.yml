@@ -1,0 +1,24 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  postgres_tx:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: tx
+      POSTGRES_PASSWORD: tx
+      POSTGRES_DB: txdb
+    ports:
+      - "5433:5432"
+
+  postgres_balance:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bal
+      POSTGRES_PASSWORD: bal
+      POSTGRES_DB: baldb
+    ports:
+      - "5434:5432"
